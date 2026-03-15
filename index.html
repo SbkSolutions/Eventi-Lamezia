@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="it" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eventi Lamezia</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <a href="#" class="logo">
+        <span class="logo-icon">🎭</span>
+        <span class="logo-text">Eventi Lamezia</span>
+      </a>
+      <nav class="nav">
+        <a href="#events" class="nav-link">Eventi</a>
+        <a href="#about" class="nav-link">Chi siamo</a>
+        <a href="#contact" class="nav-link">Contatti</a>
+      </nav>
+      <button class="dark-mode-toggle" id="darkModeToggle" aria-label="Attiva/disattiva modalità scura" title="Cambia tema">
+        <span class="toggle-icon toggle-icon--light">☀️</span>
+        <span class="toggle-icon toggle-icon--dark">🌙</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <h1 class="hero-title">Scopri gli eventi di Lamezia Terme</h1>
+        <p class="hero-subtitle">Concerti, mostre, teatro, festival e molto altro nella tua città</p>
+        <a href="#events" class="btn btn--primary">Esplora gli eventi</a>
+      </div>
+    </section>
+
+    <section id="events" class="section events-section">
+      <div class="container">
+        <h2 class="section-title">Prossimi eventi</h2>
+        <div class="events-grid">
+          <article class="event-card">
+            <div class="event-card__image event-card__image--music"></div>
+            <div class="event-card__body">
+              <span class="event-card__category">Musica</span>
+              <h3 class="event-card__title">Concerto d'Estate</h3>
+              <p class="event-card__date">📅 20 Luglio 2026</p>
+              <p class="event-card__location">📍 Piazza Sede, Lamezia Terme</p>
+              <p class="event-card__desc">Una serata di musica dal vivo con artisti locali e nazionali sotto le stelle.</p>
+              <a href="#" class="btn btn--secondary">Dettagli</a>
+            </div>
+          </article>
+
+          <article class="event-card">
+            <div class="event-card__image event-card__image--art"></div>
+            <div class="event-card__body">
+              <span class="event-card__category">Arte</span>
+              <h3 class="event-card__title">Mostra d'Arte Contemporanea</h3>
+              <p class="event-card__date">📅 5 Agosto 2026</p>
+              <p class="event-card__location">📍 Museo Civico, Lamezia Terme</p>
+              <p class="event-card__desc">Esposizione di opere di artisti calabresi emergenti e affermati.</p>
+              <a href="#" class="btn btn--secondary">Dettagli</a>
+            </div>
+          </article>
+
+          <article class="event-card">
+            <div class="event-card__image event-card__image--theater"></div>
+            <div class="event-card__body">
+              <span class="event-card__category">Teatro</span>
+              <h3 class="event-card__title">Festival del Teatro</h3>
+              <p class="event-card__date">📅 12 Agosto 2026</p>
+              <p class="event-card__location">📍 Teatro Grandinetti, Lamezia Terme</p>
+              <p class="event-card__desc">Tre serate di spettacoli teatrali con compagnie di tutta la Calabria.</p>
+              <a href="#" class="btn btn--secondary">Dettagli</a>
+            </div>
+          </article>
+
+          <article class="event-card">
+            <div class="event-card__image event-card__image--food"></div>
+            <div class="event-card__body">
+              <span class="event-card__category">Gastronomia</span>
+              <h3 class="event-card__title">Sagra della Cipolla Rossa</h3>
+              <p class="event-card__date">📅 25 Agosto 2026</p>
+              <p class="event-card__location">📍 Centro Storico, Lamezia Terme</p>
+              <p class="event-card__desc">La tradizionale sagra dedicata al prodotto tipico locale con stand gastronomici.</p>
+              <a href="#" class="btn btn--secondary">Dettagli</a>
+            </div>
+          </article>
+
+          <article class="event-card">
+            <div class="event-card__image event-card__image--sport"></div>
+            <div class="event-card__body">
+              <span class="event-card__category">Sport</span>
+              <h3 class="event-card__title">Torneo Estivo di Calcio</h3>
+              <p class="event-card__date">📅 1 Settembre 2026</p>
+              <p class="event-card__location">📍 Stadio Comunale, Lamezia Terme</p>
+              <p class="event-card__desc">Torneo amatoriale con squadre da tutta la provincia di Catanzaro.</p>
+              <a href="#" class="btn btn--secondary">Dettagli</a>
+            </div>
+          </article>
+
+          <article class="event-card">
+            <div class="event-card__image event-card__image--cinema"></div>
+            <div class="event-card__body">
+              <span class="event-card__category">Cinema</span>
+              <h3 class="event-card__title">Cinema sotto le stelle</h3>
+              <p class="event-card__date">📅 Ogni venerdì di Luglio</p>
+              <p class="event-card__location">📍 Villa Comunale, Lamezia Terme</p>
+              <p class="event-card__desc">Proiezioni di film all'aperto per tutta la famiglia nel cuore della città.</p>
+              <a href="#" class="btn btn--secondary">Dettagli</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section about-section">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-text">
+            <h2 class="section-title">Chi siamo</h2>
+            <p>Eventi Lamezia è la piattaforma di riferimento per tutti gli eventi culturali, musicali, sportivi e gastronomici della città di Lamezia Terme e dintorni.</p>
+            <p>Il nostro obiettivo è valorizzare il territorio calabrese e offrire ai cittadini e ai turisti una guida completa e aggiornata su tutto ciò che accade in città.</p>
+            <a href="#contact" class="btn btn--primary">Proponi un evento</a>
+          </div>
+          <div class="about-stats">
+            <div class="stat-card">
+              <span class="stat-number">150+</span>
+              <span class="stat-label">Eventi all'anno</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-number">50+</span>
+              <span class="stat-label">Organizzatori</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-number">10k+</span>
+              <span class="stat-label">Visitatori mensili</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-number">5</span>
+              <span class="stat-label">Anni di attività</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section contact-section">
+      <div class="container">
+        <h2 class="section-title">Contatti</h2>
+        <div class="contact-grid">
+          <form class="contact-form" onsubmit="return false;">
+            <div class="form-group">
+              <label for="name" class="form-label">Nome e Cognome</label>
+              <input type="text" id="name" name="name" class="form-input" placeholder="Mario Rossi" />
+            </div>
+            <div class="form-group">
+              <label for="email" class="form-label">Email</label>
+              <input type="email" id="email" name="email" class="form-input" placeholder="mario.rossi@email.it" />
+            </div>
+            <div class="form-group">
+              <label for="message" class="form-label">Messaggio</label>
+              <textarea id="message" name="message" class="form-input form-textarea" placeholder="Descrivi il tuo evento o inviaci un messaggio..."></textarea>
+            </div>
+            <button type="submit" class="btn btn--primary btn--full">Invia messaggio</button>
+          </form>
+          <div class="contact-info">
+            <h3>Informazioni</h3>
+            <ul class="contact-list">
+              <li class="contact-item">
+                <span class="contact-icon">📧</span>
+                <span>info@eventilamezia.it</span>
+              </li>
+              <li class="contact-item">
+                <span class="contact-icon">📞</span>
+                <span>+39 0968 000000</span>
+              </li>
+              <li class="contact-item">
+                <span class="contact-icon">📍</span>
+                <span>Lamezia Terme (CZ), Calabria</span>
+              </li>
+              <li class="contact-item">
+                <span class="contact-icon">🕐</span>
+                <span>Lun–Ven: 9:00–18:00</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 Eventi Lamezia. Tutti i diritti riservati.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
