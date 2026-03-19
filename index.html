@@ -195,6 +195,55 @@
     </div>
   </footer>
 
+  <!-- Chat Widget -->
+  <div class="chat-widget" id="chatWidget" aria-label="Chat di supporto" role="complementary">
+    <button class="chat-toggle" id="chatToggle" aria-label="Apri chat" aria-expanded="false" aria-controls="chatPanel">
+      <span class="chat-toggle__icon chat-toggle__icon--open">💬</span>
+      <span class="chat-toggle__icon chat-toggle__icon--close" aria-hidden="true">✕</span>
+    </button>
+
+    <div class="chat-panel" id="chatPanel" role="dialog" aria-label="Chat di supporto" aria-hidden="true">
+      <div class="chat-header">
+        <div class="chat-header__info">
+          <div class="chat-avatar">🎭</div>
+          <div>
+            <div class="chat-header__name">Eventi Lamezia</div>
+            <div class="chat-header__status">Online</div>
+          </div>
+        </div>
+        <button class="chat-close" id="chatClose" aria-label="Chiudi chat">✕</button>
+      </div>
+
+      <div class="chat-messages" id="chatMessages" aria-live="polite" aria-label="Messaggi chat">
+        <div class="chat-message chat-message--bot">
+          <div class="chat-bubble">Ciao! 👋 Benvenuto su Eventi Lamezia. Come posso aiutarti?</div>
+          <div class="chat-time">Adesso</div>
+        </div>
+      </div>
+
+      <div class="chat-quick-replies" id="chatQuickReplies">
+        <button class="chat-quick-reply" data-message="Quali eventi ci sono questo mese?">📅 Eventi del mese</button>
+        <button class="chat-quick-reply" data-message="Come posso proporre un evento?">➕ Proponi evento</button>
+        <button class="chat-quick-reply" data-message="Come vi contatto?">📞 Contatti</button>
+      </div>
+
+      <form class="chat-input-area" id="chatForm" onsubmit="return false;">
+        <input
+          type="text"
+          class="chat-input"
+          id="chatInput"
+          placeholder="Scrivi un messaggio..."
+          autocomplete="off"
+          aria-label="Scrivi un messaggio"
+          maxlength="500"
+        />
+        <button type="submit" class="chat-send" id="chatSend" aria-label="Invia messaggio">
+          <span>➤</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
   <script src="app.js"></script>
 </body>
 </html>
