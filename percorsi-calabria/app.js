@@ -1,9 +1,9 @@
 /**
- * Percorsi Natura Catanzaro
- * Rendering percorsi, filtri per zona, ricerca testuale e dark mode.
+ * Percorsi Natura Calabria
+ * Rendering percorsi, selezione provincia, filtri per zona, ricerca testuale e dark mode.
  */
 (function () {
-  const STORAGE_KEY = 'percorsi-catanzaro-theme';
+  const STORAGE_KEY = 'percorsi-calabria-theme';
   const html = document.documentElement;
 
   const savedTheme = localStorage.getItem(STORAGE_KEY);
@@ -13,6 +13,7 @@
     html.setAttribute('data-theme', 'dark');
   }
 
+  let activeProvincia = Object.keys(PROVINCE).find((key) => PROVINCE[key].stato === 'attivo') || Object.keys(PROVINCE)[0];
   let activeZone = 'tutti';
   let searchTerm = '';
 
@@ -37,6 +38,27 @@
     `;
   }
 
+  function renderProvinceTabs() {
+    const container = document.getElementById('provinceTabs');
+    container.innerHTML = Object.keys(PROVINCE)
+      .map((key) => {
+        const provincia = PROVINCE[key];
+        const count = TRAILS.filter((t) => t.provincia === key).length;
+        const badge = provincia.stato === 'in-arrivo' ? '<span class="province-tab__badge">in arrivo</span>' : `<span class="province-tab__count">${count}</span>`;
+        return `<button type="button" class="province-tab${key === activeProvincia ? ' province-tab--active' : ''}" data-provincia="${key}">${provincia.label}${badge}</button>`;
+      })
+      .join('');
+
+    container.querySelectorAll('.province-tab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeProvincia = btn.dataset.provincia;
+        renderProvinceTabs();
+        renderFilters();
+        renderTrails();
+      });
+    });
+  }
+
   function renderFilters() {
     const container = document.getElementById('filterButtons');
     container.innerHTML = Object.keys(ZONE_LABELS)
@@ -58,22 +80,33 @@
   function renderTrails() {
     const grid = document.getElementById('trailsGrid');
     const noResults = document.getElementById('noResults');
+    const comingSoon = document.getElementById('comingSoon');
     const term = searchTerm.trim().toLowerCase();
 
+    if (PROVINCE[activeProvincia].stato === 'in-arrivo') {
+      grid.innerHTML = '';
+      noResults.hidden = true;
+      comingSoon.hidden = false;
+      return;
+    }
+
     const filtered = TRAILS.filter((trail) => {
+      const matchesProvincia = trail.provincia === activeProvincia;
       const matchesZone = activeZone === 'tutti' || trail.zona === activeZone;
       const matchesSearch =
         !term ||
         trail.nome.toLowerCase().includes(term) ||
         trail.area.toLowerCase().includes(term);
-      return matchesZone && matchesSearch;
+      return matchesProvincia && matchesZone && matchesSearch;
     });
 
     grid.innerHTML = filtered.map(trailCard).join('');
+    comingSoon.hidden = true;
     noResults.hidden = filtered.length !== 0;
   }
 
   document.addEventListener('DOMContentLoaded', function () {
+    renderProvinceTabs();
     renderFilters();
     renderTrails();
 

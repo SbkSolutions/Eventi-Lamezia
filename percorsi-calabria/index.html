@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Percorsi Natura Catanzaro</title>
-  <meta name="description" content="Guida ai percorsi naturalistici ed escursionistici della provincia di Catanzaro: Valli Cupe, Sila Piccola, costa Ionica e aree urbane." />
+  <title>Percorsi Natura Calabria</title>
+  <meta name="description" content="Guida ai percorsi naturalistici ed escursionistici della Calabria, provincia per provincia: parchi nazionali, riserve naturali, aree urbane e costa." />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -12,7 +12,7 @@
     <div class="header-inner">
       <a href="#" class="logo">
         <span class="logo-icon">🌿</span>
-        <span class="logo-text">Percorsi Natura Catanzaro</span>
+        <span class="logo-text">Percorsi Natura Calabria</span>
       </a>
       <nav class="nav">
         <a href="#percorsi" class="nav-link">Percorsi</a>
@@ -30,8 +30,8 @@
   <main>
     <section class="hero">
       <div class="hero-content">
-        <h1 class="hero-title">Scopri i percorsi naturalistici della provincia di Catanzaro</h1>
-        <p class="hero-subtitle">Dalle gole delle Valli Cupe alle faggete della Sila Piccola, fino alle pinete della costa Ionica: tutti i sentieri in un unico posto.</p>
+        <h1 class="hero-title">Scopri i percorsi naturalistici della Calabria</h1>
+        <p class="hero-subtitle">Un archivio di sentieri ed escursioni provincia per provincia: si parte da Catanzaro, con Cosenza, Crotone, Reggio Calabria e Vibo Valentia in arrivo.</p>
         <a href="#percorsi" class="btn btn--primary">Esplora i percorsi</a>
       </div>
     </section>
@@ -40,6 +40,8 @@
       <div class="container">
         <h2 class="section-title">I percorsi</h2>
 
+        <div class="province-tabs" id="provinceTabs"></div>
+
         <div class="filters">
           <input type="search" id="searchInput" class="search-input" placeholder="Cerca un percorso o un comune..." aria-label="Cerca percorso" />
           <div class="filter-buttons" id="filterButtons"></div>
@@ -47,17 +49,18 @@
 
         <div class="trails-grid" id="trailsGrid"></div>
         <p class="no-results" id="noResults" hidden>Nessun percorso trovato con questi criteri.</p>
+        <p class="coming-soon" id="comingSoon" hidden>Questa provincia è in lavorazione: i percorsi saranno aggiunti progressivamente. Torna presto a trovarci!</p>
       </div>
     </section>
 
     <section id="mappa" class="section map-section">
       <div class="container">
         <h2 class="section-title">Dove siamo</h2>
-        <p class="map-intro">Area geografica di riferimento: provincia di Catanzaro, Calabria. Per ogni percorso verifica sempre accesso, segnaletica e condizioni meteo con l'ente gestore prima di partire.</p>
+        <p class="map-intro">Area geografica di riferimento: la Calabria e le sue 5 province. Per ogni percorso verifica sempre accesso, segnaletica e condizioni meteo con l'ente gestore prima di partire.</p>
         <div class="map-embed">
           <iframe
-            title="Mappa della provincia di Catanzaro"
-            src="https://www.openstreetmap.org/export/embed.html?bbox=16.10%2C38.70%2C16.90%2C39.20&layer=mapnik&marker=38.91%2C16.59"
+            title="Mappa della Calabria"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=15.60%2C38.00%2C17.20%2C40.15&layer=mapnik"
             loading="lazy">
           </iframe>
         </div>
@@ -103,11 +106,11 @@
             <ul class="contact-list">
               <li class="contact-item">
                 <span class="contact-icon">📧</span>
-                <span>info@percorsicatanzaro.it</span>
+                <span>info@percorsicalabria.it</span>
               </li>
               <li class="contact-item">
                 <span class="contact-icon">📍</span>
-                <span>Provincia di Catanzaro, Calabria</span>
+                <span>Calabria (partenza dalla provincia di Catanzaro)</span>
               </li>
             </ul>
           </div>
@@ -118,7 +121,7 @@
 
   <footer class="footer">
     <div class="container">
-      <p>&copy; 2026 Percorsi Natura Catanzaro. Contenuti a scopo informativo: verifica sempre le condizioni dei sentieri con gli enti gestori.</p>
+      <p>&copy; 2026 Percorsi Natura Calabria. Contenuti a scopo informativo: verifica sempre le condizioni dei sentieri con gli enti gestori.</p>
     </div>
   </footer>
 

@@ -1,13 +1,33 @@
 /**
- * Dati dei percorsi naturalistici della provincia di Catanzaro.
+ * Dati dei percorsi naturalistici della Calabria, provincia per provincia.
  * Lunghezze e dislivelli sono indicativi (fonte: enti gestori delle aree
  * protette e guide escursionistiche locali) e vanno sempre verificati
  * con la segnaletica CAI/ente parco prima di partire.
+ *
+ * Struttura pensata per crescere: si parte dalla provincia di Catanzaro,
+ * le altre province vengono popolate progressivamente (vedi PROVINCE).
  */
+const PROVINCE = {
+  catanzaro: { label: 'Catanzaro', stato: 'attivo' },
+  cosenza: { label: 'Cosenza', stato: 'in-arrivo' },
+  crotone: { label: 'Crotone', stato: 'in-arrivo' },
+  'reggio-calabria': { label: 'Reggio Calabria', stato: 'in-arrivo' },
+  'vibo-valentia': { label: 'Vibo Valentia', stato: 'in-arrivo' }
+};
+
+const ZONE_LABELS = {
+  tutti: 'Tutte le zone',
+  'parchi-nazionali': 'Parchi Nazionali',
+  'riserve-naturali': 'Riserve Naturali',
+  'aree-urbane': 'Aree urbane e collinari',
+  costa: 'Costa'
+};
+
 const TRAILS = [
   {
     id: 'valli-cupe-ninfe',
-    zona: 'valli-cupe',
+    provincia: 'catanzaro',
+    zona: 'riserve-naturali',
     nome: 'Sentiero delle Ninfe',
     area: 'Riserva Naturale Regionale Valli Cupe, Sersale',
     difficolta: 'Media',
@@ -19,7 +39,8 @@ const TRAILS = [
   },
   {
     id: 'valli-cupe-campanaro',
-    zona: 'valli-cupe',
+    provincia: 'catanzaro',
+    zona: 'riserve-naturali',
     nome: 'Cascata di Campanaro',
     area: 'Riserva Naturale Regionale Valli Cupe, Sersale',
     difficolta: 'Media/Alta',
@@ -31,7 +52,8 @@ const TRAILS = [
   },
   {
     id: 'valli-cupe-diavolo',
-    zona: 'valli-cupe',
+    provincia: 'catanzaro',
+    zona: 'riserve-naturali',
     nome: 'Sentiero del Diavolo e Timpa dell\'Episcopio',
     area: 'Riserva Naturale Regionale Valli Cupe, Sersale',
     difficolta: 'Alta',
@@ -42,10 +64,24 @@ const TRAILS = [
     icona: '⛰️'
   },
   {
+    id: 'cascate-crocchio',
+    provincia: 'catanzaro',
+    zona: 'riserve-naturali',
+    nome: 'Cascate del Crocchio',
+    area: 'San Pietro Apostolo / Cropani',
+    difficolta: 'Media',
+    lunghezza: '~4 km A/R',
+    dislivello: '~200 m',
+    durata: '2-3 ore',
+    descrizione: 'Serie di piccole cascate e pozze naturali lungo il corso del torrente Crocchio, in un tratto di vegetazione ripariale ombreggiata.',
+    icona: '💧'
+  },
+  {
     id: 'marchesale-taverna',
-    zona: 'sila-piccola',
+    provincia: 'catanzaro',
+    zona: 'parchi-nazionali',
     nome: 'Riserva Naturale Biogenetica Marchesale',
-    area: 'Taverna, Sila Piccola',
+    area: 'Taverna, Parco Nazionale della Sila',
     difficolta: 'Facile',
     lunghezza: '~4 km ad anello',
     dislivello: '~100 m',
@@ -55,9 +91,10 @@ const TRAILS = [
   },
   {
     id: 'bosco-santa-maria',
-    zona: 'sila-piccola',
+    provincia: 'catanzaro',
+    zona: 'parchi-nazionali',
     nome: 'Bosco di Santa Maria',
-    area: 'Taverna, Sila Piccola',
+    area: 'Taverna, Parco Nazionale della Sila',
     difficolta: 'Facile/Media',
     lunghezza: '~5 km A/R',
     dislivello: '~150 m',
@@ -67,9 +104,10 @@ const TRAILS = [
   },
   {
     id: 'gariglione',
-    zona: 'sila-piccola',
+    provincia: 'catanzaro',
+    zona: 'parchi-nazionali',
     nome: 'Monte Gariglione',
-    area: 'Villaggio Mancuso / Sila Piccola',
+    area: 'Villaggio Mancuso, Parco Nazionale della Sila',
     difficolta: 'Alta',
     lunghezza: '~10 km A/R',
     dislivello: '~500 m',
@@ -79,9 +117,10 @@ const TRAILS = [
   },
   {
     id: 'villaggio-mancuso-anello',
-    zona: 'sila-piccola',
+    provincia: 'catanzaro',
+    zona: 'parchi-nazionali',
     nome: 'Anello panoramico di Villaggio Mancuso',
-    area: 'Villaggio Mancuso, Sila Piccola',
+    area: 'Villaggio Mancuso, Parco Nazionale della Sila',
     difficolta: 'Facile',
     lunghezza: '~6 km ad anello',
     dislivello: '~150 m',
@@ -91,6 +130,7 @@ const TRAILS = [
   },
   {
     id: 'monte-contessa',
+    provincia: 'catanzaro',
     zona: 'aree-urbane',
     nome: 'Monte Contessa',
     area: 'Catanzaro',
@@ -103,6 +143,7 @@ const TRAILS = [
   },
   {
     id: 'biodiversita-catanzaro',
+    provincia: 'catanzaro',
     zona: 'aree-urbane',
     nome: 'Parco della Biodiversità Calabrese',
     area: 'Catanzaro',
@@ -115,6 +156,7 @@ const TRAILS = [
   },
   {
     id: 'monte-covello-tiriolo',
+    provincia: 'catanzaro',
     zona: 'aree-urbane',
     nome: 'Monte Covello',
     area: 'Tiriolo',
@@ -127,6 +169,7 @@ const TRAILS = [
   },
   {
     id: 'stagno-squillace',
+    provincia: 'catanzaro',
     zona: 'costa',
     nome: 'Oasi WWF Stagno di Squillace',
     area: 'Squillace Lido',
@@ -139,6 +182,7 @@ const TRAILS = [
   },
   {
     id: 'copanello-statelli',
+    provincia: 'catanzaro',
     zona: 'costa',
     nome: 'Sentiero costiero di Copanello',
     area: 'Stalettì',
@@ -151,6 +195,7 @@ const TRAILS = [
   },
   {
     id: 'costa-degli-aranci',
+    provincia: 'catanzaro',
     zona: 'costa',
     nome: 'Pineta della Costa degli Aranci',
     area: 'Botricello - Simeri Crichi',
@@ -160,25 +205,5 @@ const TRAILS = [
     durata: '2 ore',
     descrizione: 'Lunga pineta costiera ionica percorribile a piedi o in bici, tra dune sabbiose, macchia mediterranea e accessi diretti alla spiaggia.',
     icona: '🌴'
-  },
-  {
-    id: 'cascate-crocchio',
-    zona: 'valli-cupe',
-    nome: 'Cascate del Crocchio',
-    area: 'San Pietro Apostolo / Cropani',
-    difficolta: 'Media',
-    lunghezza: '~4 km A/R',
-    dislivello: '~200 m',
-    durata: '2-3 ore',
-    descrizione: 'Serie di piccole cascate e pozze naturali lungo il corso del torrente Crocchio, in un tratto di vegetazione ripariale ombreggiata.',
-    icona: '💧'
   }
 ];
-
-const ZONE_LABELS = {
-  'tutti': 'Tutti i percorsi',
-  'valli-cupe': 'Valli Cupe & Sersale',
-  'sila-piccola': 'Sila Piccola',
-  'aree-urbane': 'Aree urbane e collinari',
-  'costa': 'Costa Ionica'
-};
