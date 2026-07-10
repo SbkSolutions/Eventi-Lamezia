@@ -1,0 +1,33 @@
+name: Deploy Percorsi Natura Catanzaro
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'percorsi-catanzaro/**'
+      - '.github/workflows/deploy-percorsi-catanzaro.yml'
+  workflow_dispatch: {}
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install SSH key
+        uses: webfactory/ssh-agent@v0.9.0
+        with:
+          ssh-private-key: ${{ secrets.HETZNER_SSH_KEY }}
+
+      - name: Add server to known_hosts
+        run: |
+          mkdir -p ~/.ssh
+          ssh-keyscan -p "${{ secrets.HETZNER_PORT || '22' }}" -H "${{ secrets.HETZNER_HOST }}" >> ~/.ssh/known_hosts
+
+      - name: Sync site to Hetzner via rsync
+        run: |
+          rsync -avz --delete \
+            -e "ssh -p ${{ secrets.HETZNER_PORT || '22' }}" \
+            percorsi-catanzaro/ \
+            "${{ secrets.HETZNER_USER }}@${{ secrets.HETZNER_HOST }}:${{ secrets.HETZNER_TARGET_DIR }}"

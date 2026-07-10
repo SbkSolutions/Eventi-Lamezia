@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="it" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Percorsi Natura Catanzaro</title>
+  <meta name="description" content="Guida ai percorsi naturalistici ed escursionistici della provincia di Catanzaro: Valli Cupe, Sila Piccola, costa Ionica e aree urbane." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <a href="#" class="logo">
+        <span class="logo-icon">🌿</span>
+        <span class="logo-text">Percorsi Natura Catanzaro</span>
+      </a>
+      <nav class="nav">
+        <a href="#percorsi" class="nav-link">Percorsi</a>
+        <a href="#mappa" class="nav-link">Mappa</a>
+        <a href="#consigli" class="nav-link">Consigli</a>
+        <a href="#contatti" class="nav-link">Contatti</a>
+      </nav>
+      <button class="dark-mode-toggle" id="darkModeToggle" aria-label="Attiva/disattiva modalità scura" title="Cambia tema">
+        <span class="toggle-icon toggle-icon--light">☀️</span>
+        <span class="toggle-icon toggle-icon--dark">🌙</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <h1 class="hero-title">Scopri i percorsi naturalistici della provincia di Catanzaro</h1>
+        <p class="hero-subtitle">Dalle gole delle Valli Cupe alle faggete della Sila Piccola, fino alle pinete della costa Ionica: tutti i sentieri in un unico posto.</p>
+        <a href="#percorsi" class="btn btn--primary">Esplora i percorsi</a>
+      </div>
+    </section>
+
+    <section id="percorsi" class="section trails-section">
+      <div class="container">
+        <h2 class="section-title">I percorsi</h2>
+
+        <div class="filters">
+          <input type="search" id="searchInput" class="search-input" placeholder="Cerca un percorso o un comune..." aria-label="Cerca percorso" />
+          <div class="filter-buttons" id="filterButtons"></div>
+        </div>
+
+        <div class="trails-grid" id="trailsGrid"></div>
+        <p class="no-results" id="noResults" hidden>Nessun percorso trovato con questi criteri.</p>
+      </div>
+    </section>
+
+    <section id="mappa" class="section map-section">
+      <div class="container">
+        <h2 class="section-title">Dove siamo</h2>
+        <p class="map-intro">Area geografica di riferimento: provincia di Catanzaro, Calabria. Per ogni percorso verifica sempre accesso, segnaletica e condizioni meteo con l'ente gestore prima di partire.</p>
+        <div class="map-embed">
+          <iframe
+            title="Mappa della provincia di Catanzaro"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=16.10%2C38.70%2C16.90%2C39.20&layer=mapnik&marker=38.91%2C16.59"
+            loading="lazy">
+          </iframe>
+        </div>
+      </div>
+    </section>
+
+    <section id="consigli" class="section tips-section">
+      <div class="container">
+        <h2 class="section-title">Consigli per l'escursione</h2>
+        <div class="tips-grid">
+          <div class="tip-card">
+            <span class="tip-icon">🥾</span>
+            <h3>Attrezzatura</h3>
+            <p>Scarpe da trekking, acqua a sufficienza, abbigliamento a strati e torcia frontale per i percorsi in canyon o grotta.</p>
+          </div>
+          <div class="tip-card">
+            <span class="tip-icon">📡</span>
+            <h3>Copertura e guide</h3>
+            <p>In molte gole e boschi il segnale telefonico è assente: per i percorsi impegnativi affidati a guide escursionistiche locali o ai gruppi CAI.</p>
+          </div>
+          <div class="tip-card">
+            <span class="tip-icon">🌦️</span>
+            <h3>Meteo e stagionalità</h3>
+            <p>Evita canyon e torrenti dopo piogge intense o con allerta meteo. Sila Piccola e Valli Cupe danno il meglio in primavera e autunno.</p>
+          </div>
+          <div class="tip-card">
+            <span class="tip-icon">♻️</span>
+            <h3>Rispetta l'ambiente</h3>
+            <p>Resta sui sentieri segnalati, non lasciare rifiuti e rispetta la fauna e la flora protetta delle riserve naturali.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contatti" class="section contact-section">
+      <div class="container">
+        <h2 class="section-title">Contatti</h2>
+        <div class="contact-grid">
+          <div class="contact-text">
+            <p>Hai segnalazioni su un percorso, aggiornamenti sulla segnaletica o vuoi proporre un nuovo sentiero da aggiungere alla guida?</p>
+          </div>
+          <div class="contact-info">
+            <ul class="contact-list">
+              <li class="contact-item">
+                <span class="contact-icon">📧</span>
+                <span>info@percorsicatanzaro.it</span>
+              </li>
+              <li class="contact-item">
+                <span class="contact-icon">📍</span>
+                <span>Provincia di Catanzaro, Calabria</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 Percorsi Natura Catanzaro. Contenuti a scopo informativo: verifica sempre le condizioni dei sentieri con gli enti gestori.</p>
+    </div>
+  </footer>
+
+  <script src="trails-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
