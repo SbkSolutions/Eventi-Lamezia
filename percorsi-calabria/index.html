@@ -5,13 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Percorsi Natura Calabria</title>
   <meta name="description" content="Guida ai percorsi naturalistici ed escursionistici della Calabria, provincia per provincia: parchi nazionali, riserve naturali, aree urbane e costa." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <header class="header">
     <div class="header-inner">
       <a href="#" class="logo">
-        <span class="logo-icon">🌿</span>
+        <span class="logo-icon">🌲</span>
         <span class="logo-text">Percorsi Natura Calabria</span>
       </a>
       <nav class="nav">
@@ -30,14 +33,20 @@
   <main>
     <section class="hero">
       <div class="hero-content">
+        <span class="hero-kicker">Calabria, provincia per provincia</span>
         <h1 class="hero-title">Scopri i percorsi naturalistici della Calabria</h1>
-        <p class="hero-subtitle">Un archivio di sentieri ed escursioni provincia per provincia: si parte da Catanzaro, con Cosenza, Crotone, Reggio Calabria e Vibo Valentia in arrivo.</p>
+        <p class="hero-subtitle">Un archivio di sentieri ed escursioni provincia per provincia: si parte da Catanzaro e Cosenza, con Crotone, Reggio Calabria e Vibo Valentia in arrivo.</p>
         <a href="#percorsi" class="btn btn--primary">Esplora i percorsi</a>
+        <div class="hero-stats" id="heroStats"></div>
+      </div>
+      <div class="hero-wave" aria-hidden="true">
+        <svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0,32 C 240,80 480,0 720,32 C 960,64 1200,16 1440,48 L1440,80 L0,80 Z"></path></svg>
       </div>
     </section>
 
     <section id="percorsi" class="section trails-section">
       <div class="container">
+        <span class="section-kicker">Catalogo sentieri</span>
         <h2 class="section-title">I percorsi</h2>
 
         <div class="province-tabs" id="provinceTabs"></div>
@@ -62,6 +71,7 @@
 
     <section id="mappa" class="section map-section">
       <div class="container">
+        <span class="section-kicker">Copertura geografica</span>
         <h2 class="section-title">Dove siamo</h2>
         <p class="map-intro">Area geografica di riferimento: la Calabria e le sue 5 province. Per ogni percorso verifica sempre accesso, segnaletica e condizioni meteo con l'ente gestore prima di partire.</p>
         <div class="map-embed">
@@ -76,6 +86,7 @@
 
     <section id="consigli" class="section tips-section">
       <div class="container">
+        <span class="section-kicker">Prima di partire</span>
         <h2 class="section-title">Consigli per l'escursione</h2>
         <div class="tips-grid">
           <div class="tip-card">
@@ -104,6 +115,7 @@
 
     <section id="contatti" class="section contact-section">
       <div class="container">
+        <span class="section-kicker">Parliamone</span>
         <h2 class="section-title">Contatti</h2>
         <div class="contact-grid">
           <div class="contact-text">
@@ -133,6 +145,7 @@
   </footer>
 
   <script src="trails-data.js"></script>
+  <script src="icons.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

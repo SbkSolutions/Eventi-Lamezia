@@ -3,53 +3,71 @@
    ============================================ */
 :root,
 [data-theme="light"] {
-  --color-bg: #ffffff;
-  --color-bg-secondary: #f4f7f2;
-  --color-bg-card: #ffffff;
-  --color-text: #1c2b1e;
-  --color-text-muted: #5a6b5c;
-  --color-border: #dfe6dc;
-  --color-primary: #2d6a4f;
-  --color-primary-hover: #1b4332;
-  --color-secondary: #a68a4d;
-  --color-secondary-hover: #7d6636;
-  --color-shadow: rgba(0, 0, 0, 0.08);
-  --color-shadow-md: rgba(0, 0, 0, 0.14);
-  --color-header-bg: #ffffff;
-  --color-footer-bg: #1b4332;
-  --color-footer-text: #edf3ec;
-  --color-hero-bg: linear-gradient(135deg, #1b4332 0%, #2d6a4f 60%, #40916c 100%);
-  --color-hero-text: #f1faee;
-  --color-tips-bg: #edf3ec;
-  --color-contact-bg: #f4f7f2;
-  --color-badge-bg: #e3efe0;
-  --color-toggle-bg: #e9ecef;
-  --color-toggle-hover: #dee2e6;
+  --color-bg: #fbf7f1;
+  --color-bg-secondary: #f4ede2;
+  --color-bg-card: #fffdfa;
+  --color-text: #2b241d;
+  --color-text-muted: #6f6255;
+  --color-border: #e6dccb;
+  --color-primary: #b8502d;
+  --color-primary-hover: #94401f;
+  --color-secondary: #1f5f5b;
+  --color-secondary-hover: #164543;
+  --color-shadow: rgba(43, 36, 29, 0.08);
+  --color-shadow-md: rgba(43, 36, 29, 0.16);
+  --color-header-bg: #fffdfa;
+  --color-footer-bg: #1a2f2c;
+  --color-footer-text: #ede4d8;
+  --color-hero-bg: linear-gradient(135deg, #1f5f5b 0%, #17504c 55%, #123f3c 100%);
+  --color-hero-text: #fbf7f1;
+  --color-tips-bg: #f4ede2;
+  --color-contact-bg: #f4ede2;
+  --color-badge-bg: #f3e3d4;
+  --color-toggle-bg: #eee3d3;
+  --color-toggle-hover: #e6d7c2;
+
+  --zona-parchi-nazionali: #2f8f78;
+  --zona-parchi-nazionali-dark: #1d5c4d;
+  --zona-riserve-naturali: #c1602f;
+  --zona-riserve-naturali-dark: #8a4420;
+  --zona-aree-urbane: #c1932f;
+  --zona-aree-urbane-dark: #8f6c22;
+  --zona-costa: #2f7ea6;
+  --zona-costa-dark: #1d5470;
 }
 
 [data-theme="dark"] {
-  --color-bg: #0f1a12;
-  --color-bg-secondary: #16241a;
-  --color-bg-card: #1b2b1f;
-  --color-text: #e7f0e5;
-  --color-text-muted: #9db39d;
-  --color-border: #2a3d2d;
-  --color-primary: #52b788;
-  --color-primary-hover: #74c69d;
-  --color-secondary: #d4b483;
-  --color-secondary-hover: #e6c99a;
-  --color-shadow: rgba(0, 0, 0, 0.35);
-  --color-shadow-md: rgba(0, 0, 0, 0.55);
-  --color-header-bg: #0f1a12;
-  --color-footer-bg: #0a130c;
-  --color-footer-text: #e7f0e5;
-  --color-hero-bg: linear-gradient(135deg, #0a130c 0%, #16241a 60%, #1b3a26 100%);
-  --color-hero-text: #e7f0e5;
-  --color-tips-bg: #16241a;
-  --color-contact-bg: #16241a;
-  --color-badge-bg: #223a28;
-  --color-toggle-bg: #223428;
-  --color-toggle-hover: #2c422f;
+  --color-bg: #17130f;
+  --color-bg-secondary: #201a15;
+  --color-bg-card: #241d17;
+  --color-text: #f1e9dd;
+  --color-text-muted: #b3a493;
+  --color-border: #3a2f26;
+  --color-primary: #e2733f;
+  --color-primary-hover: #ef8a58;
+  --color-secondary: #3f9c96;
+  --color-secondary-hover: #55b3ad;
+  --color-shadow: rgba(0, 0, 0, 0.4);
+  --color-shadow-md: rgba(0, 0, 0, 0.6);
+  --color-header-bg: #17130f;
+  --color-footer-bg: #0e1815;
+  --color-footer-text: #ede4d8;
+  --color-hero-bg: linear-gradient(135deg, #0e1815 0%, #122622 55%, #17332e 100%);
+  --color-hero-text: #f1e9dd;
+  --color-tips-bg: #201a15;
+  --color-contact-bg: #201a15;
+  --color-badge-bg: #34281c;
+  --color-toggle-bg: #2b241c;
+  --color-toggle-hover: #362c21;
+
+  --zona-parchi-nazionali: #43ab92;
+  --zona-parchi-nazionali-dark: #2c7364;
+  --zona-riserve-naturali: #e2733f;
+  --zona-riserve-naturali-dark: #a85527;
+  --zona-aree-urbane: #d6ac4c;
+  --zona-aree-urbane-dark: #a17f2e;
+  --zona-costa: #4a9ac2;
+  --zona-costa-dark: #2c6989;
 }
 
 /* ============================================
@@ -66,7 +84,7 @@ html {
 }
 
 body {
-  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
   background-color: var(--color-bg);
   color: var(--color-text);
   line-height: 1.6;
@@ -82,6 +100,10 @@ ul {
   list-style: none;
 }
 
+h1, h2, h3 {
+  font-family: 'Fraunces', 'Georgia', serif;
+}
+
 .container {
   max-width: 1200px;
   margin: 0 auto;
@@ -92,9 +114,19 @@ ul {
   padding: 5rem 0;
 }
 
+.section-kicker {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-primary);
+  margin-bottom: 0.6rem;
+}
+
 .section-title {
-  font-size: 2rem;
-  font-weight: 700;
+  font-size: 2.1rem;
+  font-weight: 600;
   margin-bottom: 2.5rem;
   position: relative;
   color: var(--color-text);
@@ -106,7 +138,7 @@ ul {
   width: 60px;
   height: 4px;
   background: var(--color-primary);
-  margin-top: 0.5rem;
+  margin-top: 0.6rem;
   border-radius: 2px;
 }
 
@@ -164,8 +196,9 @@ ul {
   display: flex;
   align-items: center;
   gap: 0.5rem;
+  font-family: 'Fraunces', serif;
   font-size: 1.15rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--color-primary);
   flex-shrink: 0;
 }
@@ -255,27 +288,86 @@ ul {
 .hero {
   background: var(--color-hero-bg);
   color: var(--color-hero-text);
-  padding: 6rem 1.5rem;
+  padding: 5.5rem 1.5rem 0;
   text-align: center;
   transition: background 0.3s ease;
+  position: relative;
+  overflow: hidden;
 }
 
 .hero-content {
   max-width: 720px;
   margin: 0 auto;
+  padding-bottom: 4rem;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-kicker {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #f0d9c8;
+  background-color: rgba(255, 255, 255, 0.1);
+  padding: 0.35rem 0.9rem;
+  border-radius: 100px;
+  margin-bottom: 1.25rem;
 }
 
 .hero-title {
-  font-size: clamp(1.75rem, 5vw, 2.75rem);
-  font-weight: 800;
+  font-size: clamp(1.85rem, 5vw, 2.9rem);
+  font-weight: 600;
   margin-bottom: 1rem;
   line-height: 1.2;
 }
 
 .hero-subtitle {
   font-size: 1.1rem;
-  opacity: 0.9;
+  opacity: 0.88;
   margin-bottom: 2rem;
+}
+
+.hero-stats {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 2.5rem;
+  margin-top: 2.75rem;
+}
+
+.hero-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero-stat__value {
+  font-family: 'Fraunces', serif;
+  font-size: 2rem;
+  font-weight: 600;
+}
+
+.hero-stat__label {
+  font-size: 0.8rem;
+  opacity: 0.8;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.hero-wave {
+  line-height: 0;
+}
+
+.hero-wave svg {
+  width: 100%;
+  height: 48px;
+  display: block;
+}
+
+.hero-wave path {
+  fill: var(--color-bg-secondary);
 }
 
 /* ============================================
@@ -399,6 +491,9 @@ ul {
 }
 
 .filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
   padding: 0.5rem 1rem;
   border-radius: 100px;
   border: 1.5px solid var(--color-border);
@@ -408,6 +503,17 @@ ul {
   font-weight: 600;
   cursor: pointer;
   transition: all 0.2s ease;
+}
+
+.filter-btn__icon {
+  display: inline-flex;
+  width: 16px;
+  height: 16px;
+}
+
+.filter-btn__icon svg {
+  width: 100%;
+  height: 100%;
 }
 
 .filter-btn:hover {
@@ -457,8 +563,32 @@ ul {
   background: linear-gradient(135deg, var(--color-primary), var(--color-primary-hover));
 }
 
+.trail-card__header--parchi-nazionali {
+  background: linear-gradient(135deg, var(--zona-parchi-nazionali), var(--zona-parchi-nazionali-dark));
+}
+
+.trail-card__header--riserve-naturali {
+  background: linear-gradient(135deg, var(--zona-riserve-naturali), var(--zona-riserve-naturali-dark));
+}
+
+.trail-card__header--aree-urbane {
+  background: linear-gradient(135deg, var(--zona-aree-urbane), var(--zona-aree-urbane-dark));
+}
+
+.trail-card__header--costa {
+  background: linear-gradient(135deg, var(--zona-costa), var(--zona-costa-dark));
+}
+
 .trail-card__icon {
-  font-size: 1.75rem;
+  display: inline-flex;
+  width: 26px;
+  height: 26px;
+  color: #fff;
+}
+
+.trail-card__icon svg {
+  width: 100%;
+  height: 100%;
 }
 
 .trail-card__zone {
@@ -481,8 +611,9 @@ ul {
 }
 
 .trail-card__title {
-  font-size: 1.15rem;
-  font-weight: 700;
+  font-family: 'Fraunces', serif;
+  font-size: 1.2rem;
+  font-weight: 600;
   color: var(--color-text);
 }
 
@@ -523,12 +654,26 @@ ul {
 }
 
 .trail-activity-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
   font-size: 0.72rem;
   font-weight: 600;
   color: var(--color-secondary);
   background-color: color-mix(in srgb, var(--color-secondary) 15%, transparent);
   padding: 0.2rem 0.55rem;
   border-radius: 100px;
+}
+
+.trail-activity-badge__icon {
+  display: inline-flex;
+  width: 13px;
+  height: 13px;
+}
+
+.trail-activity-badge__icon svg {
+  width: 100%;
+  height: 100%;
 }
 
 /* ============================================
@@ -583,7 +728,9 @@ ul {
 }
 
 .tip-card h3 {
+  font-family: 'Fraunces', serif;
   font-size: 1.05rem;
+  font-weight: 600;
   margin-bottom: 0.5rem;
   color: var(--color-text);
 }
@@ -661,7 +808,11 @@ ul {
   }
 
   .hero {
-    padding: 4rem 1.5rem;
+    padding: 3.5rem 1.5rem 0;
+  }
+
+  .hero-stats {
+    gap: 1.5rem;
   }
 }
 

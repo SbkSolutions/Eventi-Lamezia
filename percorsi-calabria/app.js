@@ -20,17 +20,20 @@
 
   function trailCard(trail) {
     const activityChips = trail.attivita
-      .map((a) => `<span class="trail-activity-badge">${ACTIVITY_LABELS[a]}</span>`)
+      .map(
+        (a) =>
+          `<span class="trail-activity-badge"><span class="trail-activity-badge__icon">${ACTIVITY_ICONS[a]}</span>${ACTIVITY_LABELS[a].replace(/^[^\s]+\s/, '')}</span>`
+      )
       .join('');
 
     return `
       <article class="trail-card">
-        <div class="trail-card__header">
-          <span class="trail-card__icon">${trail.icona}</span>
+        <div class="trail-card__header trail-card__header--${trail.zona}">
+          <span class="trail-card__icon">${ZONE_ICONS[trail.zona]}</span>
           <span class="trail-card__zone">${ZONE_LABELS[trail.zona]}</span>
         </div>
         <div class="trail-card__body">
-          <h3 class="trail-card__title">${trail.nome}</h3>
+          <h3 class="trail-card__title">${trail.icona} ${trail.nome}</h3>
           <p class="trail-card__area">📍 ${trail.area}</p>
           <div class="trail-card__meta">
             <span class="trail-meta-badge">🥾 ${trail.difficolta}</span>
@@ -68,10 +71,10 @@
   function renderFilters() {
     const container = document.getElementById('filterButtons');
     container.innerHTML = Object.keys(ZONE_LABELS)
-      .map(
-        (zone) =>
-          `<button type="button" class="filter-btn${zone === activeZone ? ' filter-btn--active' : ''}" data-zone="${zone}">${ZONE_LABELS[zone]}</button>`
-      )
+      .map((zone) => {
+        const icon = ZONE_ICONS[zone] ? `<span class="filter-btn__icon">${ZONE_ICONS[zone]}</span>` : '';
+        return `<button type="button" class="filter-btn${zone === activeZone ? ' filter-btn--active' : ''}" data-zone="${zone}">${icon}${ZONE_LABELS[zone]}</button>`;
+      })
       .join('');
 
     container.querySelectorAll('.filter-btn').forEach((btn) => {
@@ -86,10 +89,11 @@
   function renderActivityFilters() {
     const container = document.getElementById('activityButtons');
     container.innerHTML = Object.keys(ACTIVITY_LABELS)
-      .map(
-        (activity) =>
-          `<button type="button" class="filter-btn${activity === activeActivity ? ' filter-btn--active' : ''}" data-activity="${activity}">${ACTIVITY_LABELS[activity]}</button>`
-      )
+      .map((activity) => {
+        const icon = ACTIVITY_ICONS[activity] ? `<span class="filter-btn__icon">${ACTIVITY_ICONS[activity]}</span>` : '';
+        const label = ACTIVITY_ICONS[activity] ? ACTIVITY_LABELS[activity].replace(/^[^\s]+\s/, '') : ACTIVITY_LABELS[activity];
+        return `<button type="button" class="filter-btn${activity === activeActivity ? ' filter-btn--active' : ''}" data-activity="${activity}">${icon}${label}</button>`;
+      })
       .join('');
 
     container.querySelectorAll('.filter-btn').forEach((btn) => {
@@ -130,7 +134,29 @@
     noResults.hidden = filtered.length !== 0;
   }
 
+  function renderHeroStats() {
+    const container = document.getElementById('heroStats');
+    if (!container) return;
+
+    const activeProvinceKeys = Object.keys(PROVINCE).filter((key) => PROVINCE[key].stato === 'attivo');
+    const activeTrails = TRAILS.filter((t) => activeProvinceKeys.includes(t.provincia));
+    const activityTypes = new Set(activeTrails.flatMap((t) => t.attivita));
+
+    const stats = [
+      { value: activeProvinceKeys.length, label: 'province attive' },
+      { value: activeTrails.length, label: 'percorsi censiti' },
+      { value: activityTypes.size, label: 'tipi di attività' }
+    ];
+
+    container.innerHTML = stats
+      .map(
+        (s) => `<div class="hero-stat"><span class="hero-stat__value">${s.value}</span><span class="hero-stat__label">${s.label}</span></div>`
+      )
+      .join('');
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
+    renderHeroStats();
     renderProvinceTabs();
     renderFilters();
     renderActivityFilters();

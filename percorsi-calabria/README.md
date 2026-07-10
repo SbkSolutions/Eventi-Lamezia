@@ -1,6 +1,8 @@
 # Percorsi Natura Calabria
 
-Sito statico con la guida ai percorsi naturalistici ed escursionistici della Calabria, organizzata **provincia per provincia**. Nessuna build necessaria: HTML/CSS/JS puri in `index.html`, `style.css`, `app.js`, `trails-data.js`.
+Sito statico con la guida ai percorsi naturalistici ed escursionistici della Calabria, organizzata **provincia per provincia**. Nessuna build necessaria: HTML/CSS/JS puri in `index.html`, `style.css`, `app.js`, `trails-data.js`, `icons.js`.
+
+Grafica: palette terracotta/verde-teal (ispirata a montagna e mare calabresi), font Fraunces (titoli) + Inter (testo) caricati da Google Fonts, icone SVG inline per zone e attività (nessuna dipendenza esterna oltre ai font).
 
 Stato del contenuto per provincia:
 
