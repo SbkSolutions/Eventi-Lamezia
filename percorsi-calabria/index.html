@@ -44,7 +44,14 @@
 
         <div class="filters">
           <input type="search" id="searchInput" class="search-input" placeholder="Cerca un percorso o un comune..." aria-label="Cerca percorso" />
-          <div class="filter-buttons" id="filterButtons"></div>
+          <div class="filter-group">
+            <span class="filter-group__label">Zona</span>
+            <div class="filter-buttons" id="filterButtons"></div>
+          </div>
+          <div class="filter-group">
+            <span class="filter-group__label">Attività</span>
+            <div class="filter-buttons" id="activityButtons"></div>
+          </div>
         </div>
 
         <div class="trails-grid" id="trailsGrid"></div>

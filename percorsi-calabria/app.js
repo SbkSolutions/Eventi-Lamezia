@@ -15,9 +15,14 @@
 
   let activeProvincia = Object.keys(PROVINCE).find((key) => PROVINCE[key].stato === 'attivo') || Object.keys(PROVINCE)[0];
   let activeZone = 'tutti';
+  let activeActivity = 'tutte';
   let searchTerm = '';
 
   function trailCard(trail) {
+    const activityChips = trail.attivita
+      .map((a) => `<span class="trail-activity-badge">${ACTIVITY_LABELS[a]}</span>`)
+      .join('');
+
     return `
       <article class="trail-card">
         <div class="trail-card__header">
@@ -33,6 +38,7 @@
             <span class="trail-meta-badge">⏱️ ${trail.durata}</span>
           </div>
           <p class="trail-card__desc">${trail.descrizione}</p>
+          <div class="trail-card__activities">${activityChips}</div>
         </div>
       </article>
     `;
@@ -77,6 +83,24 @@
     });
   }
 
+  function renderActivityFilters() {
+    const container = document.getElementById('activityButtons');
+    container.innerHTML = Object.keys(ACTIVITY_LABELS)
+      .map(
+        (activity) =>
+          `<button type="button" class="filter-btn${activity === activeActivity ? ' filter-btn--active' : ''}" data-activity="${activity}">${ACTIVITY_LABELS[activity]}</button>`
+      )
+      .join('');
+
+    container.querySelectorAll('.filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeActivity = btn.dataset.activity;
+        renderActivityFilters();
+        renderTrails();
+      });
+    });
+  }
+
   function renderTrails() {
     const grid = document.getElementById('trailsGrid');
     const noResults = document.getElementById('noResults');
@@ -93,11 +117,12 @@
     const filtered = TRAILS.filter((trail) => {
       const matchesProvincia = trail.provincia === activeProvincia;
       const matchesZone = activeZone === 'tutti' || trail.zona === activeZone;
+      const matchesActivity = activeActivity === 'tutte' || trail.attivita.includes(activeActivity);
       const matchesSearch =
         !term ||
         trail.nome.toLowerCase().includes(term) ||
         trail.area.toLowerCase().includes(term);
-      return matchesProvincia && matchesZone && matchesSearch;
+      return matchesProvincia && matchesZone && matchesActivity && matchesSearch;
     });
 
     grid.innerHTML = filtered.map(trailCard).join('');
@@ -108,6 +133,7 @@
   document.addEventListener('DOMContentLoaded', function () {
     renderProvinceTabs();
     renderFilters();
+    renderActivityFilters();
     renderTrails();
 
     document.getElementById('searchInput').addEventListener('input', (e) => {

@@ -6,13 +6,15 @@ Stato del contenuto per provincia:
 
 | Provincia         | Stato       |
 |-------------------|-------------|
-| Catanzaro         | ✅ attivo (14 percorsi) |
-| Cosenza           | ✅ attivo (12 percorsi) |
+| Catanzaro         | ✅ attivo (18 percorsi) |
+| Cosenza           | ✅ attivo (18 percorsi) |
 | Crotone           | ⏳ in arrivo |
 | Reggio Calabria   | ⏳ in arrivo |
 | Vibo Valentia     | ⏳ in arrivo |
 
-Per aggiungere una nuova provincia: aggiungi le voci in `TRAILS` in `trails-data.js` con il relativo `provincia` (chiave di `PROVINCE`), e imposta `stato: 'attivo'` per quella provincia in `PROVINCE`. La UI (tab provincia, filtri per zona, ricerca) è già pronta a gestirle senza altre modifiche.
+Per aggiungere una nuova provincia: aggiungi le voci in `TRAILS` in `trails-data.js` con il relativo `provincia` (chiave di `PROVINCE`), e imposta `stato: 'attivo'` per quella provincia in `PROVINCE`. La UI (tab provincia, filtri per zona e attività, ricerca) è già pronta a gestirle senza altre modifiche.
+
+Ogni percorso include anche un campo `attivita` (array di chiavi di `ACTIVITY_LABELS`: trekking, famiglie, birdwatching, torrentismo, mountain bike, speleologia, benessere) usato dal filtro "Attività" e dai badge sulle card. Oltre agli itinerari più noti, per ogni provincia sono inclusi anche percorsi meno conosciuti ma degni di nota (es. Monte Reventino e le Gole del Torrente Alli per Catanzaro, Cozzo del Pellegrino e le Grotte di Sant'Angelo per Cosenza).
 
 ## Anteprima locale
 

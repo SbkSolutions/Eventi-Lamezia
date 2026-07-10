@@ -378,6 +378,20 @@ ul {
   border-color: var(--color-primary);
 }
 
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.filter-group__label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-text-muted);
+}
+
 .filter-buttons {
   display: flex;
   flex-wrap: wrap;
@@ -498,6 +512,23 @@ ul {
   color: var(--color-text-muted);
   flex: 1;
   line-height: 1.55;
+}
+
+.trail-card__activities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.trail-activity-badge {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--color-secondary);
+  background-color: color-mix(in srgb, var(--color-secondary) 15%, transparent);
+  padding: 0.2rem 0.55rem;
+  border-radius: 100px;
 }
 
 /* ============================================
