@@ -7,7 +7,7 @@ Stato del contenuto per provincia:
 | Provincia         | Stato       |
 |-------------------|-------------|
 | Catanzaro         | ✅ attivo (14 percorsi) |
-| Cosenza           | ⏳ in arrivo |
+| Cosenza           | ✅ attivo (12 percorsi) |
 | Crotone           | ⏳ in arrivo |
 | Reggio Calabria   | ⏳ in arrivo |
 | Vibo Valentia     | ⏳ in arrivo |

@@ -9,7 +9,7 @@
  */
 const PROVINCE = {
   catanzaro: { label: 'Catanzaro', stato: 'attivo' },
-  cosenza: { label: 'Cosenza', stato: 'in-arrivo' },
+  cosenza: { label: 'Cosenza', stato: 'attivo' },
   crotone: { label: 'Crotone', stato: 'in-arrivo' },
   'reggio-calabria': { label: 'Reggio Calabria', stato: 'in-arrivo' },
   'vibo-valentia': { label: 'Vibo Valentia', stato: 'in-arrivo' }
@@ -205,5 +205,163 @@ const TRAILS = [
     durata: '2 ore',
     descrizione: 'Lunga pineta costiera ionica percorribile a piedi o in bici, tra dune sabbiose, macchia mediterranea e accessi diretti alla spiaggia.',
     icona: '🌴'
+  },
+
+  // ---- Provincia di Cosenza ----
+  {
+    id: 'gole-del-raganello',
+    provincia: 'cosenza',
+    zona: 'parchi-nazionali',
+    nome: 'Gole del Raganello',
+    area: 'Civita, Parco Nazionale del Pollino',
+    difficolta: 'Alta',
+    lunghezza: '~6-12 km a seconda del tratto',
+    dislivello: 'Variabile, tratti esposti',
+    durata: '5-7 ore',
+    descrizione: 'Uno dei canyon più spettacolari d\'Italia, tra pareti a strapiombo, marmitte e pozze d\'acqua scavate dal torrente Raganello. Il tratto integrale richiede guida escursionistica esperta.',
+    icona: '🏞️'
+  },
+  {
+    id: 'piani-di-pollino-dolcedorme',
+    provincia: 'cosenza',
+    zona: 'parchi-nazionali',
+    nome: 'Serra delle Ciavole e Serra Dolcedorme',
+    area: 'Piani di Pollino, Parco Nazionale del Pollino',
+    difficolta: 'Alta',
+    lunghezza: '~14 km A/R',
+    dislivello: '~800 m',
+    durata: '6-8 ore',
+    descrizione: 'Ascesa alla vetta più alta della Calabria (Dolcedorme, 2.267 m), attraverso praterie d\'alta quota e boschi di pino loricato, gli alberi simbolo del Parco del Pollino.',
+    icona: '🏔️'
+  },
+  {
+    id: 'piano-ruggio',
+    provincia: 'cosenza',
+    zona: 'parchi-nazionali',
+    nome: 'Piano Ruggio e Rifugio Fasanelli',
+    area: 'Terranova di Pollino, Parco Nazionale del Pollino',
+    difficolta: 'Media',
+    lunghezza: '~8 km A/R',
+    dislivello: '~400 m',
+    durata: '3-4 ore',
+    descrizione: 'Altopiano d\'alta quota punto di partenza per numerose escursioni nel cuore del Pollino, tra faggete monumentali e esemplari di pino loricato secolare.',
+    icona: '🌲'
+  },
+  {
+    id: 'valle-fiume-argentino',
+    provincia: 'cosenza',
+    zona: 'riserve-naturali',
+    nome: 'Riserva Naturale Valle del Fiume Argentino',
+    area: 'Orsomarso, Parco Nazionale del Pollino',
+    difficolta: 'Media',
+    lunghezza: '~6 km A/R',
+    dislivello: '~250 m',
+    durata: '3-4 ore',
+    descrizione: 'Gola fluviale con acque limpide, cascate e pozze naturali, tra le aree a maggior biodiversità del Pollino; habitat di specie rare come la salamandrina dagli occhiali.',
+    icona: '💧'
+  },
+  {
+    id: 'lao-grotta-romito',
+    provincia: 'cosenza',
+    zona: 'riserve-naturali',
+    nome: 'Riserva del Fiume Lao e Grotta del Romito',
+    area: 'Papasidero, Parco Nazionale del Pollino',
+    difficolta: 'Media',
+    lunghezza: '~5 km A/R',
+    dislivello: '~150 m',
+    durata: '2-3 ore',
+    descrizione: 'Cammino lungo le gole del Lao, fiume amato dai canoisti, con tappa al sito archeologico paleolitico della Grotta del Romito, patrimonio di rilevanza nazionale.',
+    icona: '🪨'
+  },
+  {
+    id: 'giganti-della-sila',
+    provincia: 'cosenza',
+    zona: 'riserve-naturali',
+    nome: 'I Giganti della Sila',
+    area: 'Riserva Naturale Biogenetica Fossiata, San Giovanni in Fiore',
+    difficolta: 'Facile',
+    lunghezza: '~3 km ad anello',
+    dislivello: '~80 m',
+    durata: '1-2 ore',
+    descrizione: 'Passeggiata tra pini larici secolari alti fino a 45 metri, alcuni con più di 350 anni: uno dei boschi monumentali più noti della Sila Grande.',
+    icona: '🌳'
+  },
+  {
+    id: 'monte-botte-donato',
+    provincia: 'cosenza',
+    zona: 'parchi-nazionali',
+    nome: 'Monte Botte Donato',
+    area: 'Sila Grande, Parco Nazionale della Sila',
+    difficolta: 'Media',
+    lunghezza: '~8 km A/R',
+    dislivello: '~350 m',
+    durata: '3-4 ore',
+    descrizione: 'La vetta più alta della Sila Grande (1.928 m), meta escursionistica ed estiva/invernale, con vista panoramica sull\'altopiano silano e sui due mari.',
+    icona: '🧭'
+  },
+  {
+    id: 'lago-cecita',
+    provincia: 'cosenza',
+    zona: 'parchi-nazionali',
+    nome: 'Anello del Lago Cecita',
+    area: 'Camigliatello Silano, Parco Nazionale della Sila',
+    difficolta: 'Facile',
+    lunghezza: '~10 km ad anello',
+    dislivello: 'Pianeggiante',
+    durata: '2-3 ore',
+    descrizione: 'Percorso pianeggiante attorno a uno dei laghi artificiali simbolo della Sila, tra pinete e aree di sosta attrezzate, adatto anche in bicicletta.',
+    icona: '🏔️'
+  },
+  {
+    id: 'sentiero-dio-muto',
+    provincia: 'cosenza',
+    zona: 'costa',
+    nome: 'Sentiero del Dio Muto',
+    area: 'San Nicola Arcella - Praia a Mare',
+    difficolta: 'Media',
+    lunghezza: '~4 km A/R',
+    dislivello: '~150 m',
+    durata: '2-3 ore',
+    descrizione: 'Cammino panoramico sulla costa tirrenica, tra macchia mediterranea, calette nascoste e viste sull\'Isola di Dino; uno dei sentieri costieri più fotografati della Calabria.',
+    icona: '🌊'
+  },
+  {
+    id: 'isola-di-dino',
+    provincia: 'cosenza',
+    zona: 'costa',
+    nome: 'Isola di Dino',
+    area: 'Praia a Mare',
+    difficolta: 'Facile',
+    lunghezza: '~2 km',
+    dislivello: '~80 m',
+    durata: '1-2 ore',
+    descrizione: 'Isolotto costiero con sentieri tra la vegetazione mediterranea e affacci sulle numerose grotte marine che si possono visitare anche in barca o kayak.',
+    icona: '🏝️'
+  },
+  {
+    id: 'riviera-dei-cedri',
+    provincia: 'cosenza',
+    zona: 'costa',
+    nome: 'Passeggiata della Riviera dei Cedri',
+    area: 'Diamante e comuni limitrofi',
+    difficolta: 'Facile',
+    lunghezza: '~5 km',
+    dislivello: 'Pianeggiante',
+    durata: '2 ore',
+    descrizione: 'Lungomare e sentieri costieri tra agrumeti di cedro, murales di Diamante e scorci sul Tirreno cosentino, in una delle zone più rinomate per la coltivazione del cedro.',
+    icona: '🍋'
+  },
+  {
+    id: 'parco-fluviale-cosenza',
+    provincia: 'cosenza',
+    zona: 'aree-urbane',
+    nome: 'Parco Fluviale Città di Cosenza',
+    area: 'Cosenza',
+    difficolta: 'Facile',
+    lunghezza: '~4 km',
+    dislivello: 'Pianeggiante',
+    durata: '1-2 ore',
+    descrizione: 'Percorso urbano lungo la confluenza tra i fiumi Crati e Busento, con aree verdi attrezzate, ponti pedonali e scorci sul centro storico bizantino.',
+    icona: '🏙️'
   }
 ];
