@@ -1,6 +1,11 @@
 /**
  * Dark Mode Toggle
  * Persists the user's theme preference in localStorage.
+ *
+ * Must be loaded from <head> without `defer` or `async`: the theme is applied
+ * synchronously below, before the browser paints, so a dark-mode visitor never
+ * sees a flash of the light theme. Moving this to the end of <body> (or adding
+ * `defer`) reintroduces that flash.
  */
 (function () {
   const STORAGE_KEY = 'eventilamezia-theme';
